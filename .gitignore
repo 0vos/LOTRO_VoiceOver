@@ -1,0 +1,25 @@
+# Offline audio clips (~1 GB, 49,694 MP3s) — distribute via GitHub Releases, not Git history
+voice_pack/*.mp3
+voice_pack/*.ogg
+voice_pack/*.wav
+
+# Portable Python runtime downloaded by 0_Build_Portable_Runtime.bat
+runtime/
+
+# Runtime logs, locks, and caches
+companion/*.log
+companion/*.pid
+companion/*.lock
+companion/*.stop
+companion/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS & archive junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Plugin>
+    <Information>
+        <Name>VoiceOver</Name>
+        <Author>LotroVO</Author>
+        <Version>2.0.0</Version>
+        <Description>Offline AI voiceover plugin for LOTRO NPC yellow overhead /say dialogues (49,596 lines across instances, epic story, missions, raids, skirmishes, festivals, and open world). Bridges real-time NPC speech to the local LOTRO VoiceOver Companion with Official-VO auto-skip.</Description>
+    </Information>
+    <Package>LotroVO.VoiceOver.Main</Package>
+    <Configuration Apartment="VoiceOver" />
+</Plugin>
