@@ -1,6 +1,6 @@
 # LOTRO VoiceOver —《指环王 Online》全游戏离线语音插件
 
-[English README](./README.md)
+[English README](./README.md) · [GitHub 开源主页](https://github.com/0vos/LOTRO_VoiceOver)
 
 为《指环王 Online》（LOTRO）提供 **100% 离线** NPC 头顶 `/say` 配音，共收录 **49,596 条**台词（覆盖全部 717 个 `Instance:` 副本、史诗主线 `Interlude / Prologue / Book / Chapter`、外传 `Mission`、团本 `Raid`、`Skirmish`、节日副本及大世界 NPC 对话），Windows 端免 `ffmpeg` 原生零延迟播放，内置双层官方原声防撞车机制，所有音频均已无损统一音量。
 

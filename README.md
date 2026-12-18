@@ -1,6 +1,6 @@
 # LOTRO VoiceOver — Offline Voiceover Plugin for The Lord of the Rings Online
 
-[中文安装与使用指南 (README_CN.md)](./README_CN.md)
+[中文安装与使用指南 (README_CN.md)](./README_CN.md) · [GitHub Repository](https://github.com/0vos/LOTRO_VoiceOver)
 
 A **100% offline** NPC overhead `/say` voiceover companion & Lua plugin for **The Lord of the Rings Online (LOTRO)** covering **49,596** lines across the entire game (all 717 `Instance:` quests, Epic `Interlude / Prologue / Book / Chapter` dialogues, `Mission`, `Raid`, `Skirmish`, seasonal festivals, and open-world NPCs).
 
