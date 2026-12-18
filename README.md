@@ -1,56 +1,88 @@
 # LOTRO VoiceOver — Offline Voiceover Plugin for The Lord of the Rings Online
 
-[中文文档 (README_CN.md)](./README_CN.md)
+[中文安装与使用指南 (README_CN.md)](./README_CN.md)
 
-An **offline** voiceover companion & official Lua plugin for **The Lord of the Rings Online (LOTRO)** covering **49,596** voiced NPC `/say` lines across the game:
+A **100% offline** NPC overhead `/say` voiceover companion & Lua plugin for **The Lord of the Rings Online (LOTRO)** covering **49,596** lines across the entire game (all 717 `Instance:` quests, Epic `Interlude / Prologue / Book / Chapter` dialogues, `Mission`, `Raid`, `Skirmish`, seasonal festivals, and open-world NPCs).
 
-- **All 717 `Instance:` quests** (Epic Story solo instances, fellowship instances, and story dramas)
-- **Full-game expansion**: Epic `Interlude:`, `Prologue:`, `Foreword:`, `Book/Chapter` open-world dialogues, `Mission:`, `Raid:`, `Skirmish:`, seasonal festival instances (e.g., *Yule: The Battle at Frostbluff*), and world NPC `/say` lines
-- **100% offline**: Zero cloud TTS calls, zero `.dat` extraction on end-user machines, zero external `ffmpeg`/`ffplay` needed on Windows (native `winmm.dll` MCI playback with Windows MediaPlayer fallback)
-- **Dual-Channel Capture**: Works via the official LOTRO Lua plugin (`VoiceOver`) **and/or** LOTRO's built-in `/chatlog on` live watcher
-- **Dual-Layer Official-VO Guard**: Never talks over official in-game voice acting
-  - **Layer 1**: 2,823-line official-VO blacklist + in-game `/vo blacklist` (or HUD `HasVO` button) one-click learning
-  - **Layer 2 (Optional)**: Live audio loopback VAD gate (`pyaudiowpatch` on Windows / BlackHole + `sounddevice` on macOS)
-- **Loudness Normalized**: All 49,694 clips losslessly normalized to `92.0 dB` (`~ -16 LUFS`) via `mp3gain` (CBR 32 kbps mono 24 kHz)
+- **Zero external audio tools**: Native Windows `winmm.dll` playback (no `ffmpeg`/`ffplay` needed)
+- **Dual-channel capture**: Official Lua plugin (`VoiceOver`) + live `/chatlog on` watcher
+- **Official-VO Guard**: 2,823-line official-VO blacklist + `/vo blacklist` one-click learning so it never talks over official voice acting
+- **Loudness normalized**: All 49,694 clips losslessly leveled to `92.0 dB` (`~ -16 LUFS`)
 
-## Repository Structure
+---
 
+## 1. First-Time Setup (Follow Steps 1–5 in Order)
+
+### Step 1: Prepare the `voice_pack` Audio Files First (Required Before Launch)
+1. Download this repository and place the `LOTRO_VoiceOver` folder in a permanent location (e.g. `D:\LOTRO_VoiceOver\` — **do not run from inside a zip or on the Desktop**).
+2. Download `voice_pack.zip` (~950 MB, 49,694 `.mp3` files) from the **Releases** page.
+3. Extract all `.mp3` files directly into `LOTRO_VoiceOver\voice_pack\` alongside `VOICE_PACK_INDEX.json`:
+   ```text
+   LOTRO_VoiceOver\voice_pack\
+   ├── VOICE_PACK_INDEX.json
+   ├── 0000xxxx.mp3
+   └── ... (49,694 .mp3 files — make sure you do NOT create a nested voice_pack\voice_pack\ folder)
+   ```
+
+### Step 2: Double-Click `0_Build_Portable_Runtime.bat`
+- Automatically detects your Windows CPU architecture (supports both **AMD64/x64** and **ARM64**) and downloads the official ~10 MB portable Python 3.12 runtime into `runtime\python\`.
+- Wait until you see `[DONE]`, then close the window.
+
+### Step 3: Double-Click `1_Install_Plugin.bat`
+- Installs the Lua plugin into `Documents\The Lord of the Rings Online\Plugins\LotroVO\`.
+- Registers silent Windows auto-start and immediately launches the background voice companion (no console window, won't steal fullscreen focus).
+
+### Step 4: Enable the Plugin on the LOTRO Character Select Screen
+1. Launch LOTRO and open **Manage Plugins** on the **Character Select screen**.
+2. Click the green **Refresh** button -> select **`VoiceOver`**.
+3. Under **Automatically Load For**, select **`All Characters`**.
+
+### Step 5: Turn On Chat Logging In-Game
+1. Enter Middle-earth and type the following in the in-game chat box:
+   ```text
+   /chatlog on
+   ```
+2. *(Optional check)* Type `/vo test` in chat to verify audio immediately!
+
+---
+
+## 2. Daily Use (After First-Time Setup)
+
+- **You do NOT need to click any `.bat` file again.**
+- The background Python companion stays running silently and **automatically restarts every time you reboot Windows**.
+- Every time you launch LOTRO and enter the game world, just type **`/chatlog on`** in chat and play!
+
+---
+
+## 3. Chat Log Location & Cleanup
+
+Running `/chatlog on` makes LOTRO save chat log files (e.g., `General_20261217_1.txt`) in:
 ```text
-LOTRO_VoiceOver/
-├── Plugins/LotroVO/
-│   ├── VoiceOver.plugin              # LOTRO Lua plugin descriptor
-│   └── VoiceOver/Main.lua            # Official Turbine Lua bridge + HUD
-├── companion/
-│   ├── lotro_vo_bridge.py          # Cross-platform dual-channel audio companion
-│   └── official_vo_blacklist.json     # 2,823 known official-VO lines
-├── voice_pack/
-│   ├── VOICE_PACK_INDEX.json          # 49,596 normalized dialogue -> clip mappings
-│   └── (*.mp3 — download from Releases)
-├── 0_Build_Portable_Runtime.bat       # Optional: bundles portable Python 3.12 (AMD64/ARM64)
-├── 1_Install_Plugin.bat               # One-click plugin install + silent auto-start
-├── 2_Start_VoiceOver.bat              # Foreground console mode (live debug logs)
-├── 3_Disable_AutoStart.bat            # Remove Windows Registry auto-start
-└── 4_Test_Audio.bat                   # Standalone audio playback test
+C:\Users\<YourUsername>\Documents\The Lord of the Rings Online\
 ```
+This plugin **never deletes** your chat logs automatically. If old `.txt` logs build up over time, you can safely delete older files manually from that folder anytime.
 
-## Quick Start (Windows)
+---
 
-1. **Download the Voice Pack**
-   - Grab the latest `voice_pack.zip` (~950 MB, 49,694 `.mp3` clips) from this repository's **Releases** page and extract all `.mp3` files into `LOTRO_VoiceOver/voice_pack/`.
-   - Place the `LOTRO_VoiceOver` folder in a permanent path (e.g., `D:\LOTRO_VoiceOver\`, avoiding Desktop).
-2. **Portable Python (if Python 3 is not installed)**
-   - Double-click `0_Build_Portable_Runtime.bat` to fetch the official ~10 MB embeddable Python 3.12 runtime into `.\runtime\python\`.
-3. **Install & Start (One-Time Setup)**
-   - Double-click `1_Install_Plugin.bat`. It installs the Lua plugin into `Documents\The Lord of the Rings Online\Plugins\LotroVO\`, registers silent Windows startup, and starts the background companion immediately.
-4. **Enable in LOTRO**
-   - Open **Manage Plugins** -> click the green Refresh button -> select `VoiceOver` -> click **Load** -> set *Automatically Load For* to **All Characters**.
-   - *(Recommended for full coverage including chat-only NPC lines)* Type `/chatlog on` in-game chat.
-   - Type `/vo test` in chat to verify playback!
+## 4. Background Process, Reinstalling & Updating
 
-## In-Game Commands
+- **Reinstalling / Updating `voice_pack` / Moving the Folder**:
+  1. Press `Ctrl + Shift + Esc` to open **Task Manager**.
+  2. Find the background **`Python` / `pythonw.exe`** process, **right-click -> End task**.
+  3. Finish updating/replacing your files, then double-click **`1_Install_Plugin.bat`** again.
+- **Disable Auto-Start**: Double-click `3_Disable_AutoStart.bat` anytime to remove the Windows Registry startup entry.
+- **Troubleshooting & Testing**:
+  - Standalone audio test (outside the game): double-click `4_Test_Audio.bat`.
+  - Live `[PLAY]` / `[MISS]` console window: end the background `pythonw.exe` first, then double-click `2_Start_VoiceOver.bat`.
+  - Silent background log: open `companion\lotro_vo.log` (the startup banner should say `49596 clips ready`).
+
+---
+
+## 5. In-Game Commands
 
 | Command | Action |
 | :--- | :--- |
+| `/chatlog on` | Enable chat logging (type once after entering the game) |
 | `/vo test` | Play a test clip to verify audio output |
 | `/vo on` / `/vo off` | Enable or pause voiceover playback |
 | `/vo vol 80` | Set volume (`0`–`100`) |
@@ -58,12 +90,6 @@ LOTRO_VoiceOver/
 | `/vo blacklist` | Stop & permanently add the last line to the official-VO blacklist |
 | `/vo ui` | Toggle the compact in-game HUD bar |
 
-## Troubleshooting
-
-- **Check live status**: Open `companion\lotro_vo.log` (the banner should show `49596 clips ready`), or run `2_Start_VoiceOver.bat` for a live console window.
-- **Standalone audio test**: Run `4_Test_Audio.bat` outside the game.
-- **Disable auto-start**: Double-click `3_Disable_AutoStart.bat`.
-
 ## Disclaimer
 
-This is an unofficial fan-made accessibility & immersion plugin. *The Lord of the Rings Online* and all related names, scripts, and trademarks belong to Standing Stone Games and Middle-earth Enterprises. The plugin code in this repository is licensed under the MIT License.
+Unofficial fan-made offline voiceover plugin. *The Lord of the Rings Online* and all related trademarks and text belong to Standing Stone Games and Middle-earth Enterprises. Code in this repository is licensed under the MIT License.
