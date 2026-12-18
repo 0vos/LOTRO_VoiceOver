@@ -95,6 +95,12 @@ This plugin **never deletes** your chat logs automatically. If old `.txt` logs b
 | `/vo blacklist` | Stop & permanently add the last line to the official-VO blacklist |
 | `/vo ui` | Toggle the compact in-game HUD bar |
 
+## Acknowledgments
+
+- [Mirarkitty/lotro_mesh_viewer](https://github.com/Mirarkitty/lotro_mesh_viewer) — offline `.dat` archive parsing used during voice-pack creation to extract dialogue tables and canonical voice references (this plugin repository itself contains no code from `lotro_mesh_viewer`).
+- **Bilibili IndexTTS-2.5** — open-source TTS model used for offline voice synthesis.
+- **Whisper** & `mp3gain` — used for official-VO deduplication and lossless loudness normalization.
+
 ## Disclaimer
 
 Unofficial fan-made offline voiceover plugin. *The Lord of the Rings Online* and all related trademarks and text belong to Standing Stone Games and Middle-earth Enterprises. Code in this repository is licensed under the MIT License.

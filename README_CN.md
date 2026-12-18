@@ -90,6 +90,12 @@ C:\Users\<你的用户名>\Documents\The Lord of the Rings Online\
 | `/vo blacklist` | 停止并将上一句永久加入“官方已有配音”黑名单 |
 | `/vo ui` | 显示 / 隐藏游戏内迷你悬浮控制条 |
 
+## 致谢
+
+- [Mirarkitty/lotro_mesh_viewer](https://github.com/Mirarkitty/lotro_mesh_viewer) — 离线制作语音包阶段用于解析游戏 `.dat` 档案以提取台词文本与官方参考音色（本插件仓库本身不包含其代码）。
+- **Bilibili IndexTTS-2.5** — 用于离线批量合成全游戏语音的开源语音模型。
+- **Whisper** 与 `mp3gain` — 用于筛查官方原声防撞车黑名单及无损响度均衡。
+
 ## 声明
 
 本项目为非官方粉丝向离线语音插件。*The Lord of the Rings Online* 相关商标与文本归 Standing Stone Games 与 Middle-earth Enterprises 所有；本仓库代码采用 MIT 协议开源。
