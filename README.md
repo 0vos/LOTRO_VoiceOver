@@ -9,6 +9,11 @@ A **100% offline** NPC overhead `/say` voiceover companion & Lua plugin for **Th
 - **Official-VO Guard**: 2,823-line official-VO blacklist + `/vo blacklist` one-click learning so it never talks over official voice acting
 - **Loudness normalized**: All 49,694 clips losslessly leveled to `92.0 dB` (`~ -16 LUFS`)
 
+### How It Was Made
+- **TTS Engine**: Synthesized offline in bulk using Bilibili's open-source **IndexTTS-2.5** model with emotion & pacing control.
+- **Voice Casting & Deduplication**: Zero-shot voice cloning anchored to 1,208 canonical official LOTRO character voice references (with gender/race fallback pools for uncredited world NPCs), paired with Whisper-based transcription to build the 2,823-line official-VO skip list.
+- **Audio Mastering**: Encoded as lightweight 32 kbps mono CBR MP3s and losslessly loudness-normalized via `mp3gain` to `92.0 dB` (`~ -16 LUFS`).
+
 ---
 
 ## 1. First-Time Setup (Follow Steps 1–5 in Order)
