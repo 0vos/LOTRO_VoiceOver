@@ -95,6 +95,15 @@ This plugin **never deletes** your chat logs automatically. If old `.txt` logs b
 | `/vo blacklist` | Stop & permanently add the last line to the official-VO blacklist |
 | `/vo ui` | Toggle the compact in-game HUD bar |
 
+## Limitations
+
+This pack covers **49,596** overhead `/say` lines extracted from the LOTRO client prior to **Update 50.4 (Dec 2026)**. The following are not included:
+- **Newer game updates**: Quests and festival instances added in Update 50.4 and later (e.g., the 2026 Yuletide Festival's new Falinda Gawkes questline).
+- **Quest / NPC dialog popups**: Focused on live overhead `/say` speech rather than quest windows (~7,316 dialog popup lines and ~2,913 long text blocks >220 chars were intentionally excluded).
+- **Single-word exclamations**: ~1,771 one-word barks (e.g., `Argh!`, `Burn!`, `Charge!`).
+- **Remaining edge cases**: ~741 minor legacy instance lines and scattered unquoted ambient townsperson remarks.
+- **Official-VO lines**: 2,823 officially voiced lines are intentionally skipped to avoid talking over original voice acting.
+
 ## Acknowledgments
 
 - [Mirarkitty/lotro_mesh_viewer](https://github.com/Mirarkitty/lotro_mesh_viewer) — offline `.dat` archive parsing used during voice-pack creation to extract dialogue tables and canonical voice references (this plugin repository itself contains no code from `lotro_mesh_viewer`).
